@@ -1,0 +1,85 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Invitation de Amina et Karim</title>
+<meta name="claude:search" content="Invitation de mariage animée sur le thème des passeport marocain bleu et or. On touche le passeport pour l’ouvrir, puis on fait défiler l’annonce et le programme. Disponible en français, arabe et anglais.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:wght@500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<body class="locked">
+<nav id="lang" aria-label="Langue"><button data-l="fr">FR</button><button data-l="ar">ع</button><button data-l="en">EN</button></nav>
+<audio id="music" src="musique.mp3" loop preload="auto"></audio>
+<button id="son" type="button" hidden aria-label="Musique">🔊</button>
+<button id="cover"><span id="book"><img src="images/page.jpg" alt=""><span id="lid"><img src="images/couverture.jpg" alt=""><i></i></span></span><span id="tap" data-t="tap"></span></button>
+<main inert>
+<section class="page"><img src="images/page.jpg" alt=""><div class="inner">
+<p data-t="slogan" style="font-weight:600;color:var(--gold)"></p><p data-t="intro"></p><h1 class="names" data-t="names"></h1><p data-t="invite"></p><p class="date" data-t="date"></p><p data-t="place"></p></div></section>
+<section><h2 data-t="count"></h2><div id="cd"></div></section>
+<section id="pg"><h2 data-t="prog"></h2>
+<ol><i id="fil"></i><li><b>17:00</b><span data-t="s1"></span></li><li><b>18:00</b><span data-t="s2"></span></li><li><b>20:00</b><span data-t="s3"></span></li><li><b>23:00</b><span data-t="s4"></span></li></ol></section>
+<section><h2 data-t="rsvp"></h2><form id="f"><label for="q" data-t="help"></label><input id="q" autocomplete="given-name" required><button class="btn" data-t="find"></button></form><div id="res" role="status"></div></section>
+<section class="end"><div class="art"><img src="images/valise.jpg" alt=""></div><h2 data-t="thanks"></h2><p data-t="bye"></p></section>
+</main>
+<script>
+// Modifiez ici les noms, la date, le lieu et les textes
+const T={
+fr:{slogan:"Attachez vos ceintures : destination le bonheur, escale à notre mariage.",count:"Le grand jour dans",units:['jours', 'heures', 'min', 'sec'],rsvp:"Confirmez votre présence",help:"Écrivez votre prénom",find:"Chercher mon nom",none:"Nom introuvable. Vérifiez l’orthographe ou contactez les mariés.",hello:"Bonjour",yes:"Je confirme ma présence",table:"Votre table",send:"Envoyer aux mariés sur WhatsApp",msg:"Je confirme ma présence",pass:"Carte d’embarquement",stamp:"CONFIRMÉ",tap:"Touchez le passeport",intro:"Avec la joie de leurs familles",names:"Amina & Karim",invite:"ont le bonheur de vous inviter à leur mariage",date:"Samedi 12 juin 2027",place:"Salle des fêtes, Casablanca",prog:"Le programme",s1:"Accueil des invités",s2:"Cérémonie",s3:"Dîner",s4:"Pièce montée et soirée",thanks:"Merci",bye:"Nous avons hâte de célébrer ce jour avec vous."},
+ar:{slogan:"اربطوا الأحزمة: وجهتنا السعادة، ومحطتنا حفل زفافنا.",count:"موعدنا بعد",units:['يوم', 'ساعة', 'دقيقة', 'ثانية'],rsvp:"أكدوا حضوركم",help:"اكتبوا اسمكم الشخصي",find:"البحث عن اسمي",none:"الاسم غير موجود. تأكدوا من كتابته أو اتصلوا بالعروسين.",hello:"مرحبا",yes:"أؤكد حضوري",table:"طاولتكم",send:"أرسلوا التأكيد للعروسين عبر واتساب",msg:"أؤكد حضوري",pass:"بطاقة الصعود",stamp:"تم التأكيد",tap:"المسوا جواز السفر",intro:"بفرحة عائلتيهما",names:" أمينة و كريم",invite:"يسعدهما دعوتكم لحضور حفل زفافهما",date:"السبت 12 يونيو 2027",place:"قاعة الأفراح، الدار البيضاء",prog:"برنامج الحفل",s1:"استقبال الضيوف",s2:"مراسم الحفل",s3:"العشاء",s4:"كعكة الزفاف والسهرة",thanks:"شكرا لكم",bye:"ننتظركم بكل شوق لنحتفل معا."},
+en:{slogan:"Fasten your seatbelts: destination happiness, with a stop at our wedding.",count:"The big day in",units:['days', 'hours', 'min', 'sec'],rsvp:"Confirm your attendance",help:"Type your first name",find:"Find my name",none:"Name not found. Check the spelling or contact the couple.",hello:"Hello",yes:"I confirm I’m coming",table:"Your table",send:"Send to the couple on WhatsApp",msg:"I confirm I’m coming",pass:"Boarding pass",stamp:"CONFIRMED",tap:"Tap the passport",intro:"Together with their families",names:"Amina & Karim",invite:"joyfully invite you to their wedding",date:"Saturday, June 12, 2027",place:"Wedding hall, Casablanca",prog:"Programme",s1:"Guest arrival",s2:"Ceremony",s3:"Dinner",s4:"Wedding cake and party",thanks:"Thank you",bye:"We can’t wait to celebrate with you."}};
+// LISTE DES INVITÉS : [nom en lettres latines, nom en arabe, table]
+const G=[["Salma","سلمى",1],["Yasmine","ياسمين",1],["Imane","إيمان",1],["Nour","نور",1],["Meryem","مريم",1],["Aya","آية",1],["Kenza","كنزة",1],["Hiba","هبة",1],["Amine","أمين",2],["Youssef","يوسف",2],["Mehdi","المهدي",2],["Omar","عمر",2],["Hamza","حمزة",2],["Anas","أنس",2],["Ilyas","إلياس",2],["Rayan","ريان",2],["Lina","لينا",3],["Sara","سارة",3],["Ghita","غيثة",3],["Ikram","إكرام",3],["Sofia","صوفيا",3],["Chaimae","شيماء",3],["Manal","منال",3],["Dounia","دنيا",3],["Adam","آدم",4],["Ayoub","أيوب",4],["Zakaria","زكرياء",4],["Bilal","بلال",4],["Sami","سامي",4],["Amir","أمير",4],["Ismail","إسماعيل",4],["Taha","طه",4],["Nawal","نوال",5],["Samira","سميرة",5],["Maha","مها",5],["Rim","ريم",5],["Loubna","لبنى",5],["Siham","سهام",5],["Asmae","أسماء",5],["Basma","بسمة",5],["Karim","كريم",6],["Hicham","هشام",6],["Nabil","نبيل",6],["Tarik","طارق",6],["Anouar","أنور",6],["Reda","رضا",6],["Soufiane","سفيان",6],["Walid","وليد",6],["Malak","ملاك",7],["Ines","إيناس",7],["Jihane","جيهان",7],["Mouna","منى",7],["Zineb","زينب",7],["Farah","فرح",7],["Rania","رانيا",7],["Leila","ليلى",7],["Marouane","مروان",8],["Othmane","عثمان",8],["Said","سعيد",8],["Badr","بدر",8],["Jad","جاد",8],["Khalil","خليل",8],["Yassine","ياسين",8],["Fouad","فؤاد",8]];
+const PHONE="212600000000"; // numéro WhatsApp des mariés
+let found,ok=false;
+const norm=s=>s.normalize("NFD").replace(/\p{M}/gu,"").replace(/[أإآ]/g,"ا").toLowerCase().split(/[\s'’-]+/).filter(Boolean).sort().join(" ");
+function show(){
+ const r=document.getElementById("res"),t=T[document.documentElement.lang];r.textContent="";
+ const add=(tag,x)=>{const e=document.createElement(tag);e.textContent=x;r.append(e);return e};
+ if(found===undefined)return;
+ if(!found)return add("p",t.none);
+ const n=found[document.documentElement.lang=="ar"?1:0];
+ add("p",t.hello+" "+n);
+ if(!ok){const b=add("button",t.yes);b.className="btn";b.onclick=()=>{ok=true;show()};return}
+ const p=add("div","");p.className="pass";
+ p.innerHTML='<img src="images/carte.jpg" alt=""><div class="main"><span></span><b></b><span></span></div><div class="stub"><span></span><b></b></div><em class="stamp"></em>';
+ const x=p.querySelectorAll("span,b,em");[t.pass,n,t.date,t.table,found[2],t.stamp].forEach((v,i)=>x[i].textContent=v);
+ const a=add("a",t.send);a.className="btn";a.target="_blank";a.rel="noopener";
+ a.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(t.msg+" : "+n+" ("+t.table+" "+found[2]+")");
+}
+// DATE DU MARIAGE (heure du Maroc), pour le compte à rebours
+const DAY=new Date("2027-06-12T17:00:00+01:00");
+function tick(){
+ const s=Math.max(0,Math.floor((DAY-Date.now())/1000)),u=T[document.documentElement.lang].units;
+ document.getElementById("cd").innerHTML=[s/86400,s/3600%24,s/60%60,s%60].map((v,i)=>"<div><b>"+Math.floor(v)+"</b>"+u[i]+"</div>").join("");
+}
+function thread(){
+ const o=document.querySelector("ol"),top=o.getBoundingClientRect().top,y=Math.min(Math.max(innerHeight*.7-top,0),o.offsetHeight);
+ document.getElementById("fil").style.height=y+"px";
+ o.querySelectorAll("li").forEach(li=>li.classList.toggle("on",li.offsetTop+30<=y));
+}
+function rain(){
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+ for(let i=0;i<28;i++){const p=document.createElement("i");p.className="petal";
+  p.style.cssText="left:"+Math.random()*100+"%;--x:"+(Math.random()*160-80)+"px;animation-duration:"+(4+Math.random()*4)+"s;animation-delay:"+Math.random()*3+"s";
+  if(i%3==0)p.classList.add("bleu");
+  p.onanimationend=()=>p.remove();document.body.append(p)}
+}
+function setLang(l){
+ document.documentElement.lang=l;document.documentElement.dir=l=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[l][e.dataset.t]);
+ document.querySelectorAll("#lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l==l));
+ show();tick();thread();
+ try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll("#lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let l="fr";try{l=localStorage.getItem("lang")||"fr"}catch(e){}
+setLang(T[l]?l:"fr");
+setInterval(tick,1000);
+addEventListener("scroll",thread,{passive:true});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!document.body.classList.contains("locked")){rain();o.disconnect()}},{rootMargin:"0px 0px -30% 0px"}).observe(document.getElementById("pg"));
+document.getElementById("f").onsubmit=e=>{e.preventDefault();const v=norm(document.getElementById("q").value);found=G.find(g=>norm(g[0])==v||norm(g[1])==v)||null;ok=false;show()};
+const c=document.getElementById("cover");
+const m=document.getElementById("music"),son=document.getElementById("son");
+const icon=()=>son.textContent=m.paused?"🔇":"🔊";
+m.onplay=m.onpause=icon;
+son.onclick=()=>m.paused?m.play():m.pause();
+c.onclick=()=>{m.play().catch(icon);son.hidden=false;c.classList.add("open");document.body.classList.remove("locked");document.querySelector("main").inert=false;scrollTo(0,0)};
+</script>
